@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Generation Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Lead Generation Dashboard</h1>
+            <p class="subtitle">Generate targeted leads from Google Maps</p>
+        </header>
+
+        <div class="main-grid">
+            <section class="card" id="business-types-section">
+                <div class="card-header">
+                    <h2>Business Types</h2>
+                    <button class="btn btn-small" id="add-business-type-btn">+ Add New</button>
+                </div>
+                <div class="presets">
+                    <label class="preset-label">Quick Presets</label>
+                    <div class="preset-chips" id="preset-chips"></div>
+                </div>
+                <div class="business-list" id="business-list"></div>
+                <div class="location-input">
+                    <label>Target Location</label>
+                    <input type="text" id="location-input" placeholder="e.g., Brooklyn, NY or 60614">
+                </div>
+            </section>
+
+            <section class="card" id="dorks-section">
+                <div class="card-header">
+                    <h2>Google Dorks / Filters</h2>
+                </div>
+                <div class="filters-grid" id="filters-grid"></div>
+            </section>
+        </div>
+
+        <div class="action-section">
+            <div class="link-preview card">
+                <h3>Generated Search Link</h3>
+                <div class="link-display" id="link-display">
+                    <span class="placeholder">Configure business type and filters to generate link</span>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="open-link-btn" disabled>
+                        Open in Google Maps
+                    </button>
+                    <button class="btn btn-secondary" id="copy-link-btn" disabled>
+                        Copy Link
+                    </button>
+                </div>
+            </div>
+
+            <div class="webhook-config card">
+                <h3>Webhook Configuration</h3>
+                <p class="webhook-info">Configure this URL in your Tampermonkey script to auto-import leads</p>
+                <div class="webhook-url">
+                    <code id="webhook-url">http://localhost:3000/api/leads/batch</code>
+                    <button class="btn btn-small" id="copy-webhook-btn">Copy</button>
+                </div>
+                <div class="server-status">
+                    <span class="status-indicator" id="server-status"></span>
+                    <span id="server-status-text">Checking server...</span>
+                </div>
+            </div>
+        </div>
+
+        <section class="card leads-section">
+            <div class="card-header">
+                <h2>Collected Leads</h2>
+                <div class="leads-actions">
+                    <button class="btn btn-small" id="refresh-leads-btn">Refresh</button>
+                    <button class="btn btn-small" id="export-json-btn">Export JSON</button>
+                    <button class="btn btn-small btn-danger" id="clear-leads-btn">Clear All</button>
+                </div>
+            </div>
+            <div class="stats-bar" id="stats-bar">
+                <div class="stat">
+                    <span class="stat-value" id="total-leads">0</span>
+                    <span class="stat-label">Total Leads</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="with-website">0</span>
+                    <span class="stat-label">With Website</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="without-website">0</span>
+                    <span class="stat-label">No Website</span>
+                </div>
+            </div>
+            <div class="leads-table-container">
+                <table class="leads-table" id="leads-table">
+                    <thead>
+                        <tr>
+                            <th>Business Name</th>
+                            <th>Category</th>
+                            <th>Address</th>
+                            <th>Phone</th>
+                            <th>Website</th>
+                            <th>Rating</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leads-tbody"></tbody>
+                </table>
+            </div>
+            <div class="leads-empty" id="leads-empty">
+                <p>No leads collected yet. Open the search link and use the browser script to collect leads.</p>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal" id="add-business-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Business Type</h3>
+                <button class="modal-close" id="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <label>Business Name</label>
+                <input type="text" id="new-business-name" placeholder="e.g., Hair Salons">
+                <label>Google Search Query</label>
+                <input type="text" id="new-business-query" placeholder="e.g., hair salons near me">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-business-btn">Cancel</button>
+                <button class="btn btn-primary" id="save-business-btn">Add Business Type</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
